@@ -1,7 +1,7 @@
 [project]
 name = "repostats"
 version = "0.1.0"
-description = "Add your description here"
+description = "A CLI tool for GitHub user repository stats."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [project.scripts]
-repostats = "repostats:main"
+repostats = "repostats.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.19,<0.12.0"]

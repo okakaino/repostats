@@ -1,1 +1,1 @@
-pass
+"""Fetch repository data from the GitHub API."""

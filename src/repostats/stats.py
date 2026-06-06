@@ -1,1 +1,1 @@
-pass
+"""Pure functions that compute statistics from repo data."""

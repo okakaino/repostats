@@ -1,1 +1,1 @@
-pass
+"""Read and write cached results to disk."""
