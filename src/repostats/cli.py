@@ -1,3 +1,13 @@
+import sys
+
+from repostats.api import fetch_user_repos
+
 def main() -> None:
-    print("Hello from repostats!")
+    username = sys.argv[1]
+
+    results = fetch_user_repos(username=username)
+
+    print(results)
+
+
     
