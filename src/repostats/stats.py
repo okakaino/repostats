@@ -28,7 +28,7 @@ def compute_stats(repos: list[dict]) -> dict:
     """Combine all stats into one summary dict."""
  
     return {
-        'Total stars': total_stars(repos=repos),
-        'Top language': top_language(repos=repos),
-        'Most starred repository': most_starred_repo(repos=repos)
+        'total_stars': total_stars(repos=repos),
+        'top_language': top_language(repos=repos),
+        'most_starred': most_starred_repo(repos=repos)
     }
