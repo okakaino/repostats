@@ -27,8 +27,10 @@ def most_starred_repo(repos: list[dict]) -> dict | None:
 def compute_stats(repos: list[dict]) -> dict:
     """Combine all stats into one summary dict."""
  
+    top = most_starred_repo(repos=repos)
+
     return {
         'total_stars': total_stars(repos=repos),
         'top_language': top_language(repos=repos),
-        'most_starred': most_starred_repo(repos=repos)
+        'most_starred': { 'name': top['name'], 'stars': top['stargazers_count']} if top else None
     }

@@ -46,5 +46,5 @@ def test_compute_stats():
     assert compute_stats(repos=repos) == {
         'total_stars': 38,
         'top_language': 'Python',
-        'most_starred': repo_a
+        'most_starred': { 'name': repo_a['name'], 'stars': repo_a['stargazers_count']}
     }
