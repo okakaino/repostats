@@ -1,6 +1,6 @@
 import sys
 
-from repostats.api import fetch_user_repos
+from repostats.api import fetch_user_repos, UserNotFoundError, GitHubError
 from repostats.stats import compute_stats
 from repostats.display import format_summary
 
@@ -22,11 +22,18 @@ def main() -> None:
         marker = '(from cache)'
 
     else:
-        repos = fetch_user_repos(username=username)
-        result = compute_stats(repos=repos)
-        cache[username] = result
-        save_cache(cache=cache)
-        marker = '(fetched live)'
+        try:
+            repos = fetch_user_repos(username=username)
+            result = compute_stats(repos=repos)
+            cache[username] = result
+            save_cache(cache=cache)
+            marker = '(fetched live)'
+        except UserNotFoundError:
+            print(f"Error: Github user '{username}' not found.")
+            sys.exit(1)
+        except GitHubError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
 
     output = format_summary(username=username, stats=result)
     print(output)
