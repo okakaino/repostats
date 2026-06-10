@@ -2,26 +2,34 @@ import sys
 
 from repostats.api import fetch_user_repos
 from repostats.stats import compute_stats
+from repostats.display import format_summary
 
 from repostats.cache import (load_cache, save_cache)
 
 def main() -> None:
+    if len(sys.argv) < 2:
+        print("Usage: repostats <username>")
+        sys.exit(1)
+
     username = sys.argv[1]
+
+    marker = ''
 
     cache = load_cache()
 
     if username in cache:
         result = cache[username]
-        print('(from cache)')
+        marker = '(from cache)'
 
     else:
         repos = fetch_user_repos(username=username)
         result = compute_stats(repos=repos)
         cache[username] = result
         save_cache(cache=cache)
-        print('(fetched live)')
+        marker = '(fetched live)'
 
-    print(result)
-
+    output = format_summary(username=username, stats=result)
+    print(output)
+    print(marker)
 
     
